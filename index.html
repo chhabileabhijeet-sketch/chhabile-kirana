@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="A 3D animated Happy New Year 2027 greeting card. Petal-like lights swirl into the year, an original song plays. A visitor types their name and gets a wish from Chhabile Kirana with fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Fraunces:ital,wght@0,400;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14030a;--ink:#fff3e6;--gold:#ffc65c;--rose:#e3173f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Fraunces,'Yatra One',Georgia,serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:24px 16px;text-shadow:0 2px 12px #000}
+h1{font-size:clamp(2rem,8vw,4.5rem);margin:0;line-height:1.05}
+p{margin:8px auto;max-width:34ch}
+#line{min-height:3em;font-style:italic;font-size:1.25rem;color:var(--gold)}
+input,button{font:inherit;font-size:1rem;border-radius:99px;padding:12px 18px;border:1px solid var(--gold);width:100%;max-width:340px;margin:4px auto;display:block}
+input{background:#14030acc;color:var(--ink)}
+button{background:var(--rose);color:#fff;cursor:pointer}
+[hidden]{display:none!important}
+#p1{margin:auto;width:100%}
+#p2{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+#to{font-size:2rem;font-weight:800;color:var(--gold);overflow-wrap:anywhere}
+.shop b{font-size:2rem;color:var(--gold)}
+#p2 header,#p2 section,#p1{animation:pop 1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.5) rotateX(60deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#menu{position:fixed;z-index:2;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:auto;margin:0}
+main{padding-top:72px}
+#side{position:fixed;z-index:3;top:0;bottom:0;right:0;width:min(82%,320px);overflow:auto;background:#22060ff5;border-left:2px solid var(--gold);padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(16px + env(safe-area-inset-bottom,0px));animation:slide .4s ease-out}
+#side h3{color:var(--gold);margin:20px 0 0}
+@keyframes slide{from{transform:translateX(100%)}}
+.mr,#line,.card h2{font-family:'Yatra One',serif}
+.mr{font-size:2.4rem;color:var(--gold)}
+#more{position:relative;padding:0 16px 40px}
+.card{min-height:60%;max-width:420px;margin:30vh auto;padding:32px 20px;border:2px solid var(--gold);border-radius:28px;background:#2a0712cc;opacity:0;transform:perspective(700px) rotateY(75deg) translateY(80px) scale(.7);transition:opacity .8s,transform 1s cubic-bezier(.2,1.4,.4,1)}
+.card.on{opacity:1;transform:none}
+.card h2{font-size:2.8rem;margin:0;color:var(--gold)}
+.card p{font-family:'Yatra One',serif;font-size:1.35rem}
+.bar{display:flex;justify-content:center;gap:12px;align-items:center}
+.bar button,.bar a{width:auto;margin:0;height:52px;min-width:52px;border-radius:99px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;padding:0 14px;font-size:1.3rem}
+.bar button{background:#14030acc}
+.bar a{background:#128c4a;color:#fff;text-decoration:none;padding:0 24px}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<button id="menu" aria-expanded="false" aria-controls="side">☰ दुकान माहिती</button>
+<aside id="side" hidden>
+<button id="close">बंद करा ✕</button>
+<h2>छबीले किराणा</h2><p>तुमचे आपले किराणा दुकान</p>
+<h3>पत्ता</h3><p>Dp road, gajanan Nagar, Mehar</p>
+<h3>फोन / व्हॉट्सॲप</h3><p><a href="tel:+919579748685" style="color:inherit">कॉल करा 9579748685</a></p><p><a href="https://wa.me/919579748685" target="_blank" rel="noopener" style="color:inherit">व्हॉट्सॲप 9579748685</a></p>
+<h3>दुकानाची वेळ</h3><p>सकाळी ६ ते रात्री १०</p>
+<h3>आमच्याकडे मिळेल</h3><p>पीठ, तांदूळ, डाळ, तेल, साखर, मसाले</p>
+</aside>
+<main>
+<form id="p1">
+<p>छबीले किराणा</p><h1>तुमच्यासाठी नवीन वर्षाची भेट</h1>
+<input id="a" placeholder="तुमचे नाव लिहा" aria-label="तुमचे नाव" maxlength="30" required>
+<button>शुभेच्छा पहा</button>
+</form>
+<div id="p2" hidden>
+<header><p id="to"></p><h1>नूतन वर्षाभिनंदन २०२७</h1><p><small>खाली स्क्रोल करा ↓</small></p></header>
+<section><p id="line" aria-live="polite">तुमचे घर सुखाने भरो, आरोग्य उत्तम राहो आणि चेहऱ्यावर हास्य फुलो.</p>
+<p class="shop">प्रेमपूर्वक शुभेच्छा<br><b>छबीले किराणा</b></p>
+<nav class="bar"><button id="play" aria-label="गाणे थांबवा" title="गाणे थांबवा">🔇</button><button id="back" aria-label="दुसरे नाव लिहा" title="दुसरे नाव लिहा">👤</button><a id="send" href="https://wa.me/?text=%F0%9F%8E%89%20https%3A%2F%2Fclaude.ai%2Fartifact%2FKyLs47nHiuTx819ftt3iEA" target="_blank" rel="noopener">📤 पाठवा</a></nav></section>
+</div>
+</main>
+<div id="more" hidden><section class="card"><h2>सुख</h2><p>तुमच्या घरात आनंद नांदो.</p></section><section class="card"><h2>समृद्धी</h2><p>धान्याचे डबे आणि मन नेहमी भरलेले राहो.</p></section><section class="card"><h2>आरोग्य</h2><p>तुम्हाला व कुटुंबाला उत्तम आरोग्य लाभो.</p></section><section class="card"><h2>छबीले किराणा</h2><p>नवीन वर्षाच्या हार्दिक शुभेच्छा!</p></section></div>
+<script>
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
+const BASE='https://claude.ai/artifact/KyLs47nHiuTx819ftt3iEA';
+const enc=s=>[...new TextEncoder().encode(s)].map(v=>v.toString(16).padStart(2,'0')).join('');
+const dec=h=>new TextDecoder().decode(new Uint8Array((h.match(/../g)||[]).map(v=>parseInt(v,16))));
+const side=v=>{$('side').hidden=!v;$('menu').setAttribute('aria-expanded',v)};
+$('menu').onclick=()=>side(true);$('close').onclick=()=>side(false);
+function extra(t){const R=Math.min(W*.47,H*.4),cy=H*(live?.43:.18);
+x.globalCompositeOperation='lighter';
+for(let r=0;r<1;r++)for(let i=0;i<90;i++){const a=i/90*6.283+t*(r?-.5:.5),tilt=1.2+Math.sin(t*.4+r*2)*.25,X=Math.cos(a),Y=Math.sin(a)*Math.cos(tilt),f=3/(3+Math.sin(a)*Math.sin(tilt));
+x.fillStyle=`hsla(${r?330:42},100%,60%,${.25+.6*(i%15)/15})`;x.beginPath();x.arc(W/2+X*R*f*(1-r*.1),cy+(Y+(r?-.1:.1))*R*f,W*.003*f+1,0,7);x.fill()}
+for(let i=0;i<5;i++){const s=(i*.113+t*(.025+i%3*.008))%1,px=W*((i*.37+.05)%1)+Math.sin(t+i)*W*.03,py=H*(1.1-s*1.2),r=Math.min(W,H)*(.018+i%3*.007),g=x.createRadialGradient(px,py,0,px,py,r*3);
+g.addColorStop(0,'#ffd98acc');g.addColorStop(.35,'#ff7a1a66');g.addColorStop(1,'#ff7a1a00');x.fillStyle=g;x.fillRect(px-r*3,py-r*3,r*6,r*6)}
+x.globalCompositeOperation='source-over'}
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('on',e.isIntersecting);if(e.isIntersecting&&live&&!calm){burst()}}),{threshold:.35});
+document.querySelectorAll('.card').forEach(el=>io.observe(el));
+function scene(t){const m=Math.floor(t/2.5)%8,u=Math.min(W,H);
+if(m==0)return extra(t);
+if(m>4){const cy=H*(live?.43:.18);
+for(let i=0;i<144;i++){let px,py,h;
+if(m==5){const a=i/144*6.283,r=u*.44*(.7+.3*Math.cos(a*8+t*3));px=W/2+Math.cos(a+t*.4)*r;py=cy+Math.sin(a+t*.4)*r;h=i*10}
+else if(m==6){const l=i%4;px=(i>>2)/35*W;py=H*(.62+l*.09)+Math.sin(px/W*9+t*3+l)*u*.05;h=l*80+t*60}
+else{const a=i*.26+t*1.5,r=((i/144+t*.15)%1)*u*.6;px=W/2+Math.cos(a)*r;py=cy+Math.sin(a)*r;h=40+i}
+x.fillStyle=`hsl(${h%360},95%,62%)`;x.beginPath();x.arc(px,py,u*.008,0,7);x.fill()}
+return}
+for(let i=0;i<36;i++){const s=(i*.618)%1,q=(i*.377)%1;x.fillStyle=`hsl(${i*47%360},95%,62%)`;
+if(m==1){const py=((q+t*(.08+s*.1))%1)*H;x.save();x.translate(s*W,py);x.rotate(t*3+i);x.fillRect(-u*.01,-u*.004,u*.02,u*.008*Math.abs(Math.sin(t*4+i))+2);x.restore()}
+else if(m==2){const d=(q+t*.35)%1,a=s*6.283,r=d*d*Math.max(W,H)*.8;x.strokeStyle='#fff3c4';x.lineWidth=1+d*3;x.beginPath();x.moveTo(W/2+Math.cos(a)*r,H*.43+Math.sin(a)*r);x.lineTo(W/2+Math.cos(a)*r*1.12,H*.43+Math.sin(a)*r*1.12);x.stroke()}
+else if(i<12){const px=s*W+Math.sin(t+i)*u*.03,py=H*(1.15-((q+t*(.06+s*.04))%1)*1.3),r=u*(.025+q*.02);
+if(m==3){x.strokeStyle='#fff8';x.lineWidth=2;x.beginPath();x.moveTo(px,py+r);x.quadraticCurveTo(px+r,py+r*2,px,py+r*3);x.stroke();x.beginPath();x.ellipse(px,py,r*.85,r*1.1,0,0,7);x.fill()}
+else{x.font=r*2.4+'px serif';x.fillText(['❤️','⭐','🌸','🪔'][i%4],px,py)}}}}
+let fire=[],live=false,next=0;
+$('p1').onsubmit=e=>{e.preventDefault();const n=$('a').value.trim();if(!n)return;
+$('to').textContent='प्रिय '+n+',';$('p1').hidden=true;$('p2').hidden=false;live=true;$('more').hidden=false;scrollTo(0,0);start=performance.now();
+playSong()};
+$('back').onclick=()=>{stop();live=false;fire=[];$('more').hidden=true;scrollTo(0,0);$('p2').hidden=true;$('p1').hidden=false;$('a').value=''};
+function burst(){const bx=W*(.15+Math.random()*.7),by=H*(.1+Math.random()*.4),h=Math.random()*360,v=Math.min(W,H)*.008;
+for(let i=0;i<70;i++){const an=i/70*6.283,k=v*(.4+Math.random()*.6);fire.push({x:bx,y:by,u:Math.cos(an)*k,v:Math.sin(an)*k,l:1,h})}}
+function works(now){if(live&&!calm&&now>next){burst();next=now+2600}
+for(const f of fire){f.x+=f.u;f.y+=f.v;f.u*=.97;f.v=f.v*.97+H*.00008;f.l-=.014;
+x.fillStyle=`hsla(${f.h},100%,65%,${Math.max(0,f.l)})`;x.beginPath();x.arc(f.x,f.y,W*.004*f.l+1,0,7);x.fill()}
+fire=fire.filter(f=>f.l>0)}
+let W,H,pts=[],target=[],start=performance.now(),beat=0;
+function size(){const d=Math.min(devicePixelRatio||1,3840/innerWidth);W=c.width=innerWidth*d;H=c.height=innerHeight*d;
+const o=document.createElement('canvas');o.width=300;o.height=110;const g=o.getContext('2d');
+g.font='800 100px Georgia';g.textAlign='center';g.textBaseline='middle';g.fillText('2027',150,58);
+const p=g.getImageData(0,0,300,110).data;target=[];
+for(let j=0;j<110;j+=4)for(let i=0;i<300;i+=4)if(p[(j*300+i)*4+3]>128)target.push([(i-150)/150,(j-55)/150]);
+pts=target.map((t,i)=>({t,x:Math.random()*4-2,y:Math.random()*4-2,z:Math.random()*4-2,c:i%3?'#e3173f':i%2?'#ffc65c':'#ff7a9a',r:Math.random()*6}))}
+addEventListener('resize',size);size();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function petal(px,py,s,a,col){x.fillStyle=col;x.beginPath();x.ellipse(px,py,s,s*(.35+.55*Math.abs(Math.sin(a))),a,0,7);x.fill()}
+function frame(now){const t=calm?9:(now-start)/1000;x.clearRect(0,0,W,H);
+const c8=calm?5:t%9,turn=calm?.2:Math.sin(t*.9)*.6,S=Math.min(W*.46,H*.6),cy=H*(live?.43:.18);
+beat*=.93;
+x.globalCompositeOperation='lighter';
+for(let layer=2;layer>=0;layer--)for(let n=0;n<pts.length;n++){const p=pts[n],tx=p.t[0],ty=p.t[1];
+const digit=Math.min(3,Math.floor((tx+1)*2));
+let k=Math.max(0,Math.min(1,(c8-digit*.45-(n%7)*.04)/1.4));k=k*k*(3-2*k);
+const out=Math.max(0,c8-7.6)/1.4,an=p.r+t*2.5+(1-k)*5,rad=(1-k)*(.5+p.r*.25)+out*out*2;
+const X=tx*(1+out*out)+Math.cos(an)*rad,Y=ty+Math.sin(an)*rad*.7+Math.sin(t*3+tx*4)*.025*k,Z=layer*.09+Math.sin(an)*(1-k);
+const m=Math.floor(t/2.5)%8,jx=m==2?Math.sin(t*6+ty*14)*.04:0,jy=m==1?-Math.abs(Math.sin(t*4+tx*3))*.18:m==3?Math.sin(t*3+tx*5)*.14:0,z=m==4?1+Math.sin(t*4)*.12:1,tn=m==2?t*1.3:turn;
+const rx=(X+jx)*z*Math.cos(tn)-Z*Math.sin(tn),rz=(X+jx)*z*Math.sin(tn)+Z*Math.cos(tn),f=3/(3+rz);
+x.fillStyle=`hsla(${layer?340:38+Math.sin(t*2+tx*3)*14},100%,${layer?42-layer*8:62}%,${(.9-layer*.2)*(1-out*.8)})`;
+x.beginPath();x.arc(W/2+rx*S*f,cy+(Y*z+jy)*S*f,Math.max(1,S*.012*f*(1+beat*.6)),0,7);x.fill();
+if(!layer&&(n+Math.floor(t*12))%41==0){const g=S*.05;x.fillStyle='#fff';x.fillRect(W/2+rx*S*f-g/2,cy+Y*S*f-1,g,2);x.fillRect(W/2+rx*S*f-1,cy+Y*S*f-g/2,2,g)}}
+x.globalCompositeOperation='source-over';
+for(let i=0;i<20;i++){const s=(i*.137)%1;petal((s*7.3%1)*W+Math.sin(t+i)*30,((s+t*(.03+s*.04))%1)*H,3+s*W*.006,t+i,'#e3173f88')}
+scene(t);works(now);
+if(!calm)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+const song=new Audio('नवं वर्ष आलं - शुभेच्छा तुमच्यासाठी - Treblo.mp3.mpeg');song.loop=true;
+function icon(on){const b=$('play'),l=on?'गाणे थांबवा':'गाणे लावा';b.textContent=on?'🔇':'🎵';b.title=l;b.setAttribute('aria-label',l)}
+function stop(){song.pause();song.currentTime=0;icon(false)}
+function playSong(){song.play().then(()=>icon(true),()=>icon(false))}
+$('play').onclick=()=>song.paused?playSong():stop();
+$('send').href='https://wa.me/?text='+encodeURIComponent('🎉 '+location.origin+location.pathname);
+</script></body></html>
